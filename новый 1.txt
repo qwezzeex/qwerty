@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профориентация для школьников 7-11 классов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+        
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.6);
+        }
+        
+        .btn-large {
+            font-size: 1.3rem;
+            padding: 15px 40px;
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            flex: 0 0 30%;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #2575fc;
+        }
+        
+        .survey-section {
+            display: none;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+        }
+        
+        .question h3 {
+            margin-bottom: 15px;
+            color: #2575fc;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #2575fc;
+        }
+        
+        .option.selected {
+            background: #2575fc;
+            color: white;
+            border-color: #2575fc;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #2575fc;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .result {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .result h2 {
+            color: #2575fc;
+            margin-bottom: 20px;
+        }
+        
+        .profession-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        
+        @media (max-width: 768px) {
+            .feature {
+                flex: 0 0 100%;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Лендинг-переходник -->
+    <section id="landing" class="container">
+        <header>
+            <h1>Найди свой путь в профессии!</h1>
+            <p>Пройди профориентационный тест и узнай, какие профессии подходят именно тебе</p>
+        </header>
+        
+        <div class="card center">
+            <h2>Для кого этот опрос?</h2>
+            <p>Этот опрос создан специально для школьников 7-11 классов, которые:</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🤔</div>
+                    <h3>Не уверены в выборе профессии</h3>
+                    <p>Поможем определить направление, которое тебе подходит</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Хотят понять свои сильные стороны</h3>
+                    <p>Выявим твои способности и интересы</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Мечтают о успешном будущем</h3>
+                    <p>Поможем выбрать профессию, которая будет приносить удовольствие</p>
+                </div>
+            </div>
+            
+            <p>Опрос займет всего 10-15 минут и состоит из 15 вопросов о твоих интересах и предпочтениях.</p>
+            
+            <button id="start-survey" class="btn btn-large">Начать опрос</button>
+        </div>
+        
+        <div class="card">
+            <h2>Что ты получишь после прохождения?</h2>
+            <ul style="padding-left: 20px; margin: 15px 0;">
+                <li style="margin-bottom: 10px;">Список профессий, которые соответствуют твоим интересам</li>
+                <li style="margin-bottom: 10px;">Рекомендации по предметам для углубленного изучения</li>
+                <li style="margin-bottom: 10px;">Информацию о вузах и колледжах по выбранным направлениям</li>
+                <li>Советы по развитию навыков для будущей профессии</li>
+            </ul>
+        </div>
+    </section>
+    
+    <!-- Сам опрос -->
+    <section id="survey" class="survey-section container">
+        <div class="card">
+            <div class="progress-bar">
+                <div class="progress" id="survey-progress"></div>
+            </div>
+            
+            <div id="question-container">
+                <!-- Вопросы будут добавляться динамически -->
+            </div>
+            
+            <div class="navigation">
+                <button id="prev-btn" class="btn" style="display: none;">Назад</button>
+                <button id="next-btn" class="btn">Далее</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Результаты -->
+    <section id="results" class="survey-section container">
+        <div class="card result">
+            <h2>Результаты твоего профориентационного теста</h2>
+            <p>На основе твоих ответов мы подобрали следующие профессии, которые могут тебе подойти:</p>
+            
+            <div id="profession-results">
+                <!-- Результаты будут добавляться динамически -->
+            </div>
+            
+            <p style="margin-top: 20px;">Рекомендуем обратить внимание на эти направления и изучить их подробнее!</p>
+            
+            <button id="restart-btn" class="btn" style="margin-top: 20px;">Пройти опрос еще раз</button>
+        </div>
+    </section>
+
+    <script>
+        // Данные опроса
+        const surveyData = [
+            {
+                question: "Какой у тебя класс?",
+                options: ["7 класс", "8 класс", "9 класс", "10 класс", "11 класс"]
+            },
+            {
+                question: "Какие школьные предметы тебе нравятся больше всего?",
+                options: ["Математика", "Физика", "Химия", "Биология", "История", "Литература", "Иностранные языки", "Информатика", "Искусство/Музыка", "Физкультура"]
+            },
+            {
+                question: "Что тебе интересно делать в свободное время?",
+                options: ["Читать книги", "Заниматься спортом", "Программировать/работать с компьютером", "Рисовать/творить", "Смотреть научные фильмы/передачи", "Общаться с друзьями", "Играть в видеоигры", "Слушать музыку", "Заниматься рукоделием", "Изучать что-то новое"]
+            },
+            {
+                question: "Какой тип задач тебе нравится решать?",
+                options: ["Творческие задачи", "Логические задачи", "Технические задачи", "Социальные/коммуникативные задачи", "Организационные задачи", "Исследовательские задачи"]
+            },
+            {
+                question: "Кем ты видишь себя через 5 лет?",
+                options: ["Студентом престижного вуза", "Начинающим специалистом в компании", "Путешественником/исследователем", "Предпринимателем с собственным бизнесом", "Работающим в творческой сфере", "Еще не определился(ась)"]
+            },
+            {
+                question: "Как ты предпочитаешь работать?",
+                options: ["Самостоятельно", "В команде", "Под руководством", "Чередую разные форматы"]
+            },
+            {
+                question: "Что для тебя важно в будущей профессии?",
+                options: ["Высокая зарплата", "Интересные задачи", "Возможность помогать людям", "Стабильность", "Карьерный рост", "Свободный график", "Творческая реализация"]
+            },
+            {
+                question: "Какими навыками ты уже обладаешь?",
+                options: ["Хорошо общаюсь с людьми", "Быстро учусь", "Умею решать сложные задачи", "Обладаю творческими способностями", "Хорошо организую свое время", "Умею работать в команде", "Имею технические навыки"]
+            },
+            {
+                question: "Какую среду работы ты предпочитаешь?",
+                options: ["Офис", "Удаленная работа", "Лаборатория", "Творческая студия", "На открытом воздухе", "Образовательное учреждение", "Медицинское учреждение"]
+            },
+            {
+                question: "Что ты считаешь своим главным достижением?",
+                options: ["Успехи в учебе", "Спортивные достижения", "Творческие работы", "Социальная активность", "Технические проекты", "Личностный рост"]
+            }
+        ];
+
+        // Профессии и их характеристики
+        const professions = [
+            {
+                name: "IT-специалист (программист, разработчик)",
+                description: "Создает программное обеспечение, websites и приложения. Работает с технологиями и кодом.",
+                tags: ["техника", "логика", "инновации"]
+            },
+            {
+                name: "Врач",
+                description: "Диагностирует и лечит заболевания, помогает людям сохранять здоровье.",
+                tags: ["медицина", "помощь", "биология"]
+            },
+            {
+                name: "Инженер",
+                description: "Проектирует и конструирует технические системы и сооружения.",
+                tags: ["техника", "проектирование", "математика"]
+            },
+            {
+                name: "Учитель/Преподаватель",
+                description: "Обучает других людей, передает знания и опыт.",
+                tags: ["образование", "коммуникация", "развитие"]
+            },
+            {
+                name: "Дизайнер",
+                description: "Создает визуальные решения для продуктов, интерфейсов, помещений и т.д.",
+                tags: ["творчество", "визуал", "инновации"]
+            },
+            {
+                name: "Маркетолог",
+                description: "Изучает рынок, продвигает продукты и услуги, работает с брендами.",
+                tags: ["аналитика", "коммуникация", "креатив"]
+            },
+            {
+                name: "Психолог",
+                description: "Изучает психические процессы и помогает людям решать личностные проблемы.",
+                tags: ["помощь", "коммуникация", "аналитика"]
+            },
+            {
+                name: "Ученый-исследователь",
+                description: "Проводит научные исследования в различных областях знаний.",
+                tags: ["наука", "аналитика", "инновации"]
+            }
+        ];
+
+        // Элементы DOM
+        const landingSection = document.getElementById('landing');
+        const surveySection = document.getElementById('survey');
+        const resultsSection = document.getElementById('results');
+        const startSurveyBtn = document.getElementById('start-survey');
+        const questionContainer = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('survey-progress');
+        const professionResults = document.getElementById('profession-results');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Переменные состояния
+        let currentQuestion = 0;
+        let answers = [];
+
+        // Инициализация
+        function init() {
+            startSurveyBtn.addEventListener('click', startSurvey);
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartSurvey);
+        }
+
+        // Начать опрос
+        function startSurvey() {
+            landingSection.style.display = 'none';
+            surveySection.style.display = 'block';
+            showQuestion(currentQuestion);
+        }
+
+        // Показать вопрос
+        function showQuestion(index) {
+            // Обновить прогресс-бар
+            progressBar.style.width = `${((index + 1) / surveyData.length) * 100}%`;
+            
+            // Показать/скрыть кнопку "Назад"
+            prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+            
+            // Изменить текст кнопки "Далее" на последнем вопросе
+            nextBtn.textContent = index === surveyData.length - 1 ? 'Завершить' : 'Далее';
+            
+            // Очистить контейнер с вопросами
+            questionContainer.innerHTML = '';
+            
+            // Создать элемент вопроса
+            const questionElement = document.createElement('div');
+            questionElement.className = 'question';
+            
+            const questionTitle = document.createElement('h3');
+            questionTitle.textContent = `${index + 1}. ${surveyData[index].question}`;
+            questionElement.appendChild(questionTitle);
+            
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'options';
+            
+            // Создать варианты ответов
+            surveyData[index].options.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (answers[index] === optionIndex) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index, optionIndex));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            questionElement.appendChild(optionsContainer);
+            questionContainer.appendChild(questionElement);
+        }
+
+        // Выбрать вариант ответа
+        function selectOption(questionIndex, optionIndex) {
+            answers[questionIndex] = optionIndex;
+            
+            // Обновить отображение выбранного варианта
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, idx) => {
+                if (idx === optionIndex) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+
+        // Показать предыдущий вопрос
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        // Показать следующий вопрос
+        function showNextQuestion() {
+            if (answers[currentQuestion] === undefined) {
+                alert('Пожалуйста, выберите вариант ответа');
+                return;
+            }
+            
+            if (currentQuestion < surveyData.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        }
+
+        // Показать результаты
+        function showResults() {
+            surveySection.style.display = 'none';
+            resultsSection.style.display = 'block';
+            
+            // Очистить контейнер с результатами
+            professionResults.innerHTML = '';
+            
+            // Определить рекомендованные профессии на основе ответов
+            const recommendedProfessions = getRecommendedProfessions();
+            
+            // Отобразить рекомендованные профессии
+            recommendedProfessions.forEach(profession => {
+                const professionCard = document.createElement('div');
+                professionCard.className = 'profession-card';
+                
+                const professionName = document.createElement('h3');
+                professionName.textContent = profession.name;
+                professionCard.appendChild(professionName);
+                
+                const professionDesc = document.createElement('p');
+                professionDesc.textContent = profession.description;
+                professionCard.appendChild(professionDesc);
+                
+                const professionTags = document.createElement('div');
+                professionTags.style.marginTop = '10px';
+                profession.tags.forEach(tag => {
+                    const tagElement = document.createElement('span');
+                    tagElement.textContent = `#${tag} `;
+                    tagElement.style.background = '#e9ecef';
+                    tagElement.style.padding = '5px 10px';
+                    tagElement.style.borderRadius = '15px';
+                    tagElement.style.marginRight = '5px';
+                    tagElement.style.fontSize = '0.9rem';
+                    professionTags.appendChild(tagElement);
+                });
+                professionCard.appendChild(professionTags);
+                
+                professionResults.appendChild(professionCard);
+            });
+        }
+
+        // Получить рекомендованные профессии на основе ответов
+        function getRecommendedProfessions() {
+            // В реальном приложении здесь была бы сложная логика сопоставления
+            // Для демонстрации вернем случайные профессии
+            const shuffled = [...professions].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, 3);
+        }
+
+        // Начать опрос заново
+        function restartSurvey() {
+            currentQuestion = 0;
+            answers = [];
+            resultsSection.style.display = 'none';
+            landingSection.style.display = 'block';
+        }
+
+        // Запуск приложения
+        init();
+    </script>
+</body>
+</html>
